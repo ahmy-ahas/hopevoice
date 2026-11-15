@@ -47,17 +47,17 @@ export default function Phrases() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-extrabold">{t('nav.phrases')}</h1>
+        <h1 className="text-3xl font-extrabold text-navy tracking-tight">{t('nav.phrases')}</h1>
         <LangSwitch gaze />
       </div>
       {speaking && <Notice>{t('speech.speaking')} <button onClick={cancel} data-gaze className="underline font-bold ms-2">{t('kb.stop')}</button></Notice>}
       {speechErr && <Notice kind="warn">{t(speechErr)}</Notice>}
       {msg.ok && <Notice kind="ok">{t('kb.sent')}</Notice>}
       {msg.error && <Notice kind="error">{t('kb.sendFailed')} {msg.error}</Notice>}
-      <Async q={q}>{!q.data?.length ? <p>{t('phr.empty')}</p> : <PhraseGrid phrases={q.data} onUse={use} />}</Async>
+      <Async q={q}>{!q.data?.length ? <p className="opacity-80">{t('phr.empty')}</p> : <PhraseGrid phrases={q.data} onUse={use} />}</Async>
 
-      <form onSubmit={add} className="border-t-2 border-ink pt-6 space-y-4 max-w-xl" noValidate>
-        <h2 className="text-xl font-extrabold">{t('phr.add')}</h2>
+      <form onSubmit={add} className="border-t-2 border-ink pt-6 space-y-4 max-w-xl bg-white p-6 rounded-dev shadow-dev-sm" noValidate>
+        <h2 className="text-xl font-extrabold text-navy">{t('phr.add')}</h2>
         <Field id="ph-en" label={t('phr.textEn')} value={form.text_en} onChange={(e) => setForm({ ...form, text_en: e.target.value })} lang="en" dir="ltr" />
         <Field id="ph-ur" label={t('phr.textUr')} value={form.text_ur} onChange={(e) => setForm({ ...form, text_ur: e.target.value })} lang="ur" dir="rtl" />
         <Select id="ph-cat" label={t('phr.category')} value={category} onChange={(v) => setForm({ ...form, category: v })} options={catOpts} />
