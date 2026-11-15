@@ -1,3 +1,7 @@
 export default function Wordmark({ className = '' }) {
-  return <span className={`latin font-extrabold tracking-tight text-forest ${className}`}>Hope<span className="text-amber-text">Voice</span></span>
+  return (
+    <span className={`latin font-display font-extrabold tracking-tight text-navy ${className}`}>
+      Hope<span className="text-amber-text">Voice</span>
+    </span>
+  )
 }
