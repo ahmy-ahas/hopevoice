@@ -1,0 +1,31 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import PatientGate from '../../components/caregiver/PatientBar'
+import { Async, Field, Select } from '../../components/common/ui'
+import { useFeed } from '../../hooks/useFeed'
+import { api } from '../../services/api'
+import { fmtTime, sameDay } from '../../utils/format'
+import { useSettings } from '../../store/settings'
+
+function Body() {
+  const { t } = useTranslation()
+  const lang = useSettings((s) => s.language)
+  const q = useFeed(api.messages, 'messages')
+  const [day, setDay] = useState(''), [type, setType] = useState('all')
+  const rows = (q.data || []).filter((m) => sameDay(m.created_at, day) && (type === 'all' || (m.source || 'keyboard') === type))
+  return (
+    <div className="space-y-4">
+      <h1 className="text-3xl font-extrabold">{t('cg.messages')}</h1>
+      <div className="flex flex-wrap gap-4 items-end">
+        <Field id="d" label={t('cg.date')} type="date" value={day} onChange={(e) => setDay(e.target.value)} />
+        <Select id="ty" label={t('cg.type')} value={type} onChange={setType} options={[{ value: 'all', label: t('cg.all') }, { value: 'keyboard', label: t('src.keyboard') }, { value: 'prediction', label: t('src.prediction') }, { value: 'phrase', label: t('src.phrase') }]} />
+      </div>
+      <Async q={q}>{!rows.length ? <p className="py-4 opacity-80">{t('cg.noMessages')}</p> : (
+        <ul className="divide-y-2 divide-line border-y-2 border-line" aria-live="polite">
+          {rows.map((m) => <li key={m.id ?? m.created_at} className="py-4"><p className="text-2xl font-bold" lang={m.language}>{m.content}</p><p className="text-sm opacity-70">{fmtTime(m.created_at, lang)} · {t(`lang.${m.language}`, { defaultValue: m.language })} · {t(`src.${m.source || 'keyboard'}`, { defaultValue: m.source })}</p></li>)}
+        </ul>)}
+      </Async>
+    </div>
+  )
+}
+export default function Messages() { return <PatientGate><Body /></PatientGate> }

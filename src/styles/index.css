@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { font-size: 16px; }
+html[data-large='true'] { font-size: 18.5px; }
+body { @apply bg-paper text-ink font-sans antialiased; min-height: 100vh; }
+html[dir='rtl'] body { @apply font-urdu; line-height: 2; }
+html[dir='rtl'] .latin { font-family: Manrope, sans-serif; }
+html[data-contrast='high'] body { color: #000; background: #fff; }
+html[data-contrast='high'] .border-line { border-color: #000; }
+
+:focus-visible { outline: 4px solid #E0A53A; outline-offset: 2px; }
+
+/* Eye-control feedback */
+[data-gaze][data-gazed='true'] { outline: 5px solid #E0A53A; outline-offset: 3px; }
+[data-gaze][data-fired='1'] { background-color: #E0A53A !important; color: #1D2421 !important; }
+
+.gaze-cursor {
+  position: fixed; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 9999px; pointer-events: none; z-index: 9999; display: none;
+  background: conic-gradient(#E0A53A calc(var(--p, 0) * 360deg), rgba(29,36,33,.25) 0);
+  -webkit-mask: radial-gradient(circle, transparent 14px, #000 15px);
+          mask: radial-gradient(circle, transparent 14px, #000 15px);
+}
+.gaze-cursor::after { content: ''; position: absolute; inset: 19px; border-radius: 9999px; background: #1D2421; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
