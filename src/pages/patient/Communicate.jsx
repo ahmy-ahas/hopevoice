@@ -27,17 +27,17 @@ export default function Communicate() {
   const send = async () => { if (await msg.send(text.trim(), viaPrediction.current ? 'prediction' : 'keyboard')) { setText(''); viaPrediction.current = false } }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-extrabold">{t('nav.communicate')}</h1>
+        <h1 className="text-3xl font-extrabold text-navy tracking-tight">{t('nav.communicate')}</h1>
         <div className="flex items-center gap-3">
-          {tr.running && <span className="text-sm font-semibold" role="status">{t(`mode.${mode}`)}</span>}
+          {tr.running && <span className="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-dev border border-line bg-paper-deep text-navy" role="status">{t(`mode.${mode}`)}</span>}
           <LangSwitch gaze />
         </div>
       </div>
 
-      <div className="min-h-[140px] rounded-dev border-4 border-ink bg-white p-4 text-4xl sm:text-5xl font-bold break-words" aria-live="polite" aria-label={t('kb.message')} lang={language} dir={language === 'ur' ? 'rtl' : 'ltr'}>
-        {text || <span className="opacity-40 text-3xl">{t('kb.placeholder')}</span>}<span className="inline-block w-1 h-[1em] bg-amber align-middle ms-1" aria-hidden />
+      <div className="min-h-[140px] rounded-dev border-4 border-ink bg-white p-4 text-4xl sm:text-5xl font-bold break-words shadow-dev" aria-live="polite" aria-label={t('kb.message')} lang={language} dir={language === 'ur' ? 'rtl' : 'ltr'}>
+        {text || <span className="opacity-35 text-3xl font-normal">{t('kb.placeholder')}</span>}<span className="inline-block w-1.5 h-[0.9em] bg-amber align-middle ms-1 animate-pulse" aria-hidden />
       </div>
 
       {msg.ok && <Notice kind="ok">{t('kb.sent')}</Notice>}

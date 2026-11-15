@@ -149,9 +149,20 @@ export function TrackerProvider({ children }) {
     <Ctx.Provider value={value}>
       {children}
       <div ref={cursorRef} className="gaze-cursor" aria-hidden="true" />
-      <div className={`fixed top-2 end-2 z-40 w-36 rounded-dev border-2 border-ink bg-paper p-1 pointer-events-none ${status === 'idle' || !showPreview ? 'hidden' : ''}`}>
-        <video ref={videoRef} muted playsInline className="w-full rounded-sm -scale-x-100 bg-ink" aria-label={t('camera.preview')} />
-        <p className="text-xs font-semibold px-1 pt-1" role="status">{t(`camera.status.${status === 'running' && !faceFound ? 'noFace' : status}`)}</p>
+      <div className={`fixed top-2 end-2 z-40 w-32 sm:w-36 rounded-dev border-2 border-ink bg-white p-1.5 shadow-dev pointer-events-none ${status === 'idle' || !showPreview ? 'hidden' : ''}`}>
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-ink flex items-center justify-center">
+          <video ref={videoRef} muted playsInline className="w-full h-full object-cover -scale-x-100" aria-label={t('camera.preview')} />
+          {/* Static Viewfinder Oval Alignment Guide */}
+          <div
+            className={`absolute inset-2 rounded-full border-2 border-dashed pointer-events-none transition-colors duration-300 ${
+              faceFound ? 'border-forest opacity-90' : 'border-alert/70 opacity-60'
+            }`}
+            aria-hidden="true"
+          />
+        </div>
+        <p className="text-[11px] font-bold text-center px-1 pt-1.5 text-navy truncate" role="status">
+          {t(`camera.status.${status === 'running' && !faceFound ? 'noFace' : status}`)}
+        </p>
       </div>
     </Ctx.Provider>
   )

@@ -44,16 +44,16 @@ export default function EmergencyButton({ compact }) {
   const secs = Math.max(0, Math.ceil((lockedUntil - Date.now()) / 1000))
   return (
     <>
-      <Button variant="danger" size="lg" gaze disabled={locked || state.phase === 'sending'} onClick={() => setOpen(true)} className={compact ? 'min-w-[160px]' : 'w-full'}>
+      <Button variant="danger" size="lg" gaze disabled={locked || state.phase === 'sending'} onClick={() => setOpen(true)} className={`${compact ? 'min-w-[160px]' : 'w-full'} !bg-alert !border-ink shadow-dev-alert font-extrabold`}>
         <Siren className="h-7 w-7" aria-hidden />{locked ? t('emergency.wait', { s: secs }) : t('emergency.button')}
       </Button>
-      {state.phase !== 'idle' && <div className={compact ? 'fixed bottom-28 end-3 z-40 max-w-xs' : 'mt-3'}><AlertStatus state={state} t={t} /></div>}
+      {state.phase !== 'idle' && <div className={compact ? 'fixed bottom-28 end-3 z-40 max-w-xs shadow-dev' : 'mt-3'}><AlertStatus state={state} t={t} /></div>}
       {open && (
-        <div data-gaze-block className="fixed inset-0 z-50 bg-ink/70 flex items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="em-t">
-          <div className="bg-paper border-4 border-alert rounded-dev p-6 w-full max-w-xl space-y-6">
-            <h2 id="em-t" className="text-3xl font-extrabold">{t('emergency.confirmTitle')}</h2>
-            <p className="text-lg">{t('emergency.confirmBody')}</p>
-            <div className="grid grid-cols-2 gap-4">
+        <div data-gaze-block className="fixed inset-0 z-50 bg-ink/75 backdrop-blur-[2px] flex items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="em-t">
+          <div className="bg-paper border-4 border-alert rounded-dev p-6 sm:p-8 w-full max-w-xl space-y-6 shadow-dev">
+            <h2 id="em-t" className="text-3xl font-extrabold text-alert tracking-tight">{t('emergency.confirmTitle')}</h2>
+            <p className="text-lg text-ink/90 font-medium leading-relaxed">{t('emergency.confirmBody')}</p>
+            <div className="grid grid-cols-2 gap-4 pt-2">
               <Button variant="ghost" size="lg" gaze autoFocus onClick={() => setOpen(false)}>{t('common.cancel')}</Button>
               <Button variant="danger" size="lg" gaze onClick={send}>{t('emergency.confirm')}</Button>
             </div>

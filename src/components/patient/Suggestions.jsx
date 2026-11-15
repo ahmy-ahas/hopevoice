@@ -31,16 +31,16 @@ export default function Suggestions({ text, language, onPick }) {
 
   return (
     <section aria-label={t('sug.title')} aria-busy={st.loading}>
-      <h2 className="font-bold mb-2">{t('sug.title')}</h2>
+      <h2 className="text-xs font-bold uppercase tracking-wider text-navy mb-2">{t('sug.title')}</h2>
       {st.unavailable ? <Notice kind="warn">{t('err.unavailable')}</Notice>
         : st.error ? <Notice kind="error">{t('sug.error')} {st.error}</Notice>
-        : st.loading && !st.items.length ? <p>{t('common.loading')}</p>
-        : !st.items.length ? <p className="opacity-80">{t('sug.empty')}</p>
+        : st.loading && !st.items.length ? <p className="text-sm font-semibold text-navy">{t('common.loading')}</p>
+        : !st.items.length ? <p className="opacity-80 text-sm">{t('sug.empty')}</p>
         : (
-          <div className="grid sm:grid-cols-2 gap-2">
+          <div className="grid sm:grid-cols-3 gap-2">
             {st.items.map((s) => (
               <button key={s} data-gaze onClick={() => onPick(s)} lang={language}
-                className="min-h-[64px] text-start rounded-dev border-2 border-forest bg-forest-tint px-4 text-lg font-semibold hover:bg-white">{s}</button>
+                className="min-h-[64px] text-start rounded-dev border-2 border-navy bg-navy-tint px-4 text-base sm:text-lg font-bold text-navy keycap hover:bg-white transition-all">{s}</button>
             ))}
           </div>
         )}
