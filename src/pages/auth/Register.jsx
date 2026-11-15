@@ -34,7 +34,7 @@ export default function Register() {
         <fieldset><legend className="font-semibold mb-1">{t('auth.role')}</legend>
           <div className="grid grid-cols-2 gap-2">
             {['patient', 'caregiver'].map((r) => (
-              <label key={r} className={`min-h-[52px] rounded-dev border-2 border-ink flex items-center justify-center font-bold cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-4 has-[:focus-visible]:outline-amber ${f.role === r ? 'bg-forest text-paper' : 'bg-white'}`}>
+              <label key={r} className={`min-h-[52px] rounded-dev border-2 border-ink flex items-center justify-center font-bold cursor-pointer transition-all has-[:focus-visible]:outline has-[:focus-visible]:outline-4 has-[:focus-visible]:outline-amber ${f.role === r ? 'bg-navy text-paper border-navy shadow-dev-sm' : 'bg-white hover:bg-navy-tint'}`}>
                 <input type="radio" name="role" value={r} checked={f.role === r} onChange={set('role')} className="sr-only" />{t(`auth.${r}`)}
               </label>))}
           </div>
