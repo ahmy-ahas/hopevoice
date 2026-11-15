@@ -21,12 +21,14 @@ import Alerts from './pages/caregiver/Alerts'
 import Activity from './pages/caregiver/Activity'
 import Patients from './pages/caregiver/Patients'
 import Profile from './pages/caregiver/Profile'
+import Landing from './pages/Landing'
 import { Spinner } from './components/common/ui'
 
 function Root() {
   const { user, ready, token } = useAuth()
   if (!ready) return <div className="p-8"><Spinner /></div>
-  return <Navigate to={token && user ? `/${user.role}` : '/login'} replace />
+  if (token && user) return <Navigate to={`/${user.role}`} replace />
+  return <Landing />
 }
 
 export default function App() {
