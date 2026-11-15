@@ -22,23 +22,29 @@ function Body() {
     catch (e) { setErr(errorMessage(e)) } finally { setBusy(null) }
   }
   return (
-    <div className="space-y-4">
-      <h1 className="text-3xl font-extrabold">{t('cg.alerts')}</h1>
+    <div className="space-y-6">
+      <div className="bg-white p-6 rounded-dev border-2 border-ink shadow-dev space-y-2">
+        <h1 className="text-3xl font-extrabold text-navy tracking-tight">{t('cg.alerts')}</h1>
+        <p className="text-sm opacity-80 font-medium">Real-time emergency signals pushed by patients over live WebSockets.</p>
+      </div>
+
       {err && <Notice kind="error">{t('cg.ackFailed')} {err}</Notice>}
-      <Async q={q}>{!q.data?.length ? <p className="py-4 opacity-80">{t('cg.noAlerts')}</p> : (
-        <ul className="space-y-3" aria-live="polite">
+
+      <Async q={q}>{!q.data?.length ? <p className="py-6 opacity-80 text-center font-medium bg-white rounded-dev border-2 border-ink">{t('cg.noAlerts')}</p> : (
+        <ul className="space-y-4" aria-live="polite">
           {q.data.map((a) => (
-            <li key={a.id} className={`rounded-dev border-2 p-4 flex flex-wrap items-center justify-between gap-3 ${isAck(a) ? 'border-line bg-white' : 'border-alert bg-alert-tint'}`}>
-              <div>
-                <p className="text-xl font-extrabold">{a.patient_name || patients.find((x) => String(x.id) === String(a.patient_id))?.full_name || p?.full_name}</p>
-                <p>{a.message}</p>
-                <p className="text-sm opacity-80">{fmtTime(a.created_at, lang)} · <strong>{t(`alertStatus.${a.status}`, { defaultValue: a.status })}{isAck(a) && a.acknowledged_at ? ` (${fmtTime(a.acknowledged_at, lang)})` : ''}</strong></p>
+            <li key={a.id} className={`rounded-dev border-2 p-5 flex flex-wrap items-center justify-between gap-4 transition-all ${isAck(a) ? 'border-line bg-white shadow-dev-sm' : 'border-alert bg-alert-tint shadow-dev-alert'}`}>
+              <div className="space-y-1">
+                <p className="text-xl font-extrabold text-navy">{a.patient_name || patients.find((x) => String(x.id) === String(a.patient_id))?.full_name || p?.full_name}</p>
+                <p className="text-base font-medium text-ink">{a.message}</p>
+                <p className="text-xs opacity-75 font-semibold">{fmtTime(a.created_at, lang)} · <strong className={isAck(a) ? 'text-forest' : 'text-alert'}>{t(`alertStatus.${a.status}`, { defaultValue: a.status })}{isAck(a) && a.acknowledged_at ? ` (${fmtTime(a.acknowledged_at, lang)})` : ''}</strong></p>
               </div>
-              {!isAck(a) && <Button loading={busy === a.id} onClick={() => ack(a)}>{t('cg.acknowledge')}</Button>}
+              {!isAck(a) && <Button size="md" loading={busy === a.id} onClick={() => ack(a)}>{t('cg.acknowledge')}</Button>}
             </li>))}
         </ul>)}
       </Async>
     </div>
   )
 }
+
 export default function Alerts() { return <PatientGate><Body /></PatientGate> }

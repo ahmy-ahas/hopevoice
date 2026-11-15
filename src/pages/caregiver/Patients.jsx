@@ -18,21 +18,31 @@ export default function Patients() {
   }
   return (
     <div className="space-y-8 max-w-2xl">
-      <h1 className="text-3xl font-extrabold">{t('cg.patients')}</h1>
-      {loading && !patients.length ? <Spinner /> : !patients.length ? <p>{t('cg.noPatient')}</p> : (
-        <ul className="divide-y-2 divide-line border-y-2 border-line">
-          {patients.map((p) => (
-            <li key={p.id} className="py-3 flex items-center justify-between gap-3">
-              <div><p className="font-extrabold text-lg">{p.full_name}</p><p className="text-sm opacity-80">{online[p.id] === undefined ? t('cg.statusUnknown') : online[p.id] ? t('cg.online') : t('cg.offline')}</p></div>
-              <Button size="sm" variant={String(p.id) === String(selectedId) ? 'primary' : 'ghost'} onClick={() => select(p.id)} aria-pressed={String(p.id) === String(selectedId)}>{String(p.id) === String(selectedId) ? t('cg.selected') : t('cg.select')}</Button>
-            </li>))}
-        </ul>)}
-      <form onSubmit={connect} noValidate className="space-y-4">
-        <h2 className="text-xl font-extrabold">{t('cg.connect')}</h2>
-        <Field id="code" label={t('cg.code')} hint={t('cg.codeHelp')} value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" />
-        {st.error && <Notice kind="error">{st.error}</Notice>}{st.ok && <Notice kind="ok">{t('cg.connected')}</Notice>}
-        <Button type="submit" loading={st.busy}>{t('cg.connectBtn')}</Button>
-      </form>
+      <div className="bg-white p-6 sm:p-8 rounded-dev border-2 border-ink shadow-dev space-y-6">
+        <h1 className="text-3xl font-extrabold text-navy tracking-tight">{t('cg.patients')}</h1>
+        {loading && !patients.length ? <Spinner /> : !patients.length ? <p className="opacity-80 font-medium">{t('cg.noPatient')}</p> : (
+          <ul className="divide-y-2 divide-line border-y-2 border-line">
+            {patients.map((p) => (
+              <li key={p.id} className="py-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-extrabold text-lg text-navy">{p.full_name}</p>
+                  <p className="text-xs font-semibold opacity-75 mt-0.5">{online[p.id] === undefined ? t('cg.statusUnknown') : online[p.id] ? t('cg.online') : t('cg.offline')}</p>
+                </div>
+                <Button size="sm" variant={String(p.id) === String(selectedId) ? 'primary' : 'ghost'} onClick={() => select(p.id)} aria-pressed={String(p.id) === String(selectedId)}>
+                  {String(p.id) === String(selectedId) ? t('cg.selected') : t('cg.select')}
+                </Button>
+              </li>))}
+          </ul>)}
+      </div>
+
+      <div className="bg-white p-6 sm:p-8 rounded-dev border-2 border-ink shadow-dev space-y-4">
+        <h2 className="text-xl font-extrabold text-navy">{t('cg.connect')}</h2>
+        <form onSubmit={connect} noValidate className="space-y-4">
+          <Field id="code" label={t('cg.code')} hint={t('cg.codeHelp')} value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" />
+          {st.error && <Notice kind="error">{st.error}</Notice>}{st.ok && <Notice kind="ok">{t('cg.connected')}</Notice>}
+          <Button type="submit" loading={st.busy}>{t('cg.connectBtn')}</Button>
+        </form>
+      </div>
     </div>
   )
 }
